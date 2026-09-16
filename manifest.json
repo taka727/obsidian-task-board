@@ -1,5 +1,5 @@
 {
-	"id": "sample-plugin",
+	"id": "obsidian-task-board",
 	"name": "タスクボード",
 	"version": "1.3.0",
 	"minAppVersion": "1.7.2",

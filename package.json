@@ -1,7 +1,7 @@
 {
-	"name": "obsidian-sample-plugin",
+	"name": "obsidian-task-board",
 	"version": "1.0.0",
-	"description": "This is a sample plugin for Obsidian (https://obsidian.md)",
+	"description": "案件・優先度・期日・開始日つきのカンバン方式タスク管理ボードとガントチャート（自作）",
 	"main": "main.js",
 	"type": "module",
 	"scripts": {

@@ -60,7 +60,7 @@ export default class TaskBoardPlugin extends Plugin {
 	onunload() {}
 
 	// 週次レビューのTemplaterブロックから
-	// app.plugins.plugins['sample-plugin'].getCompletedTasksBetween() として呼ぶ。
+	// app.plugins.plugins['obsidian-task-board'].getCompletedTasksBetween() として呼ぶ。
 	// マーカーの解析はプラグイン側（taskIndex.ts）に集約し、テンプレートに正規表現を
 	// 複製しないため。完了日（✅）が未記録のタスクは期間判定できないので対象外。
 	async getCompletedTasksBetween(
