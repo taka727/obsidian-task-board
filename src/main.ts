@@ -1,8 +1,8 @@
 import { Plugin } from 'obsidian';
 import {
 	DEFAULT_SETTINGS,
-	MyPluginSettings,
-	SampleSettingTab,
+	TaskBoardSettings,
+	TaskBoardSettingTab,
 } from './settings';
 import { GanttView, VIEW_TYPE_GANTT } from './taskBoard/GanttView';
 import { TaskBoardView, VIEW_TYPE_TASK_BOARD } from './taskBoard/KanbanView';
@@ -14,8 +14,8 @@ import { collectTasks } from './taskBoard/taskIndex';
 import { registerTaskTodayBlock } from './taskBoard/TaskTodayBlock';
 import { TaskItem } from './taskBoard/types';
 
-export default class MyPlugin extends Plugin {
-	settings!: MyPluginSettings;
+export default class TaskBoardPlugin extends Plugin {
+	settings!: TaskBoardSettings;
 
 	async onload() {
 		await this.loadSettings();
@@ -48,7 +48,7 @@ export default class MyPlugin extends Plugin {
 			},
 		});
 
-		this.addSettingTab(new SampleSettingTab(this.app, this));
+		this.addSettingTab(new TaskBoardSettingTab(this.app, this));
 
 		registerTaskInboxBlock(this);
 		registerTaskTodayBlock(this);
@@ -107,7 +107,7 @@ export default class MyPlugin extends Plugin {
 		this.settings = Object.assign(
 			{},
 			DEFAULT_SETTINGS,
-			(await this.loadData()) as Partial<MyPluginSettings>,
+			(await this.loadData()) as Partial<TaskBoardSettings>,
 		);
 	}
 

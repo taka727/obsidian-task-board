@@ -1,5 +1,5 @@
 import { App, ItemView, Modal, Setting, WorkspaceLeaf } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import {
 	daysBetween,
 	getDueUrgency,
@@ -64,7 +64,7 @@ export class TaskBoardView extends ItemView {
 
 	constructor(
 		leaf: WorkspaceLeaf,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 	) {
 		super(leaf);
 	}

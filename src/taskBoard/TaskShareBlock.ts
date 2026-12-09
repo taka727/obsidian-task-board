@@ -1,5 +1,5 @@
 import { MarkdownRenderChild, Notice, TFile } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import { TASK_LINE_RE, parseTaskLine } from './taskIndex';
 import { appendRawLines, buildLine } from './taskMutator';
 
@@ -38,7 +38,7 @@ class TaskShareChild extends MarkdownRenderChild {
 
 	constructor(
 		containerEl: HTMLElement,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 		private sourcePath: string,
 	) {
 		super(containerEl);
@@ -151,7 +151,7 @@ class TaskShareChild extends MarkdownRenderChild {
 	}
 }
 
-export function registerTaskShareBlock(plugin: MyPlugin): void {
+export function registerTaskShareBlock(plugin: TaskBoardPlugin): void {
 	plugin.registerMarkdownCodeBlockProcessor('task-share', (_source, el, ctx) => {
 		ctx.addChild(new TaskShareChild(el, plugin, ctx.sourcePath));
 	});

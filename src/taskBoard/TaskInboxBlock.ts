@@ -1,5 +1,5 @@
 import { MarkdownRenderChild } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import { getDueUrgency } from './dateUtils';
 import { collectTasks } from './taskIndex';
 import { moveTask } from './taskMutator';
@@ -13,7 +13,7 @@ class TaskInboxChild extends MarkdownRenderChild {
 
 	constructor(
 		containerEl: HTMLElement,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 	) {
 		super(containerEl);
 	}
@@ -99,7 +99,7 @@ class TaskInboxChild extends MarkdownRenderChild {
 	}
 }
 
-export function registerTaskInboxBlock(plugin: MyPlugin): void {
+export function registerTaskInboxBlock(plugin: TaskBoardPlugin): void {
 	plugin.registerMarkdownCodeBlockProcessor('task-inbox', (_source, el, ctx) => {
 		ctx.addChild(new TaskInboxChild(el, plugin));
 	});
