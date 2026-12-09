@@ -1,5 +1,5 @@
 import { MarkdownRenderChild, TFile } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import { isBusinessDay, loadHolidays, todayISO } from './dateUtils';
 import {
 	collectHourEntriesInFile,
@@ -22,7 +22,7 @@ const DAILY_NOTE_NAME_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 class TaskCapacityChild extends MarkdownRenderChild {
 	constructor(
 		containerEl: HTMLElement,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 	) {
 		super(containerEl);
 	}
@@ -131,7 +131,7 @@ class TaskCapacityChild extends MarkdownRenderChild {
 	}
 }
 
-export function registerTaskCapacityBlock(plugin: MyPlugin): void {
+export function registerTaskCapacityBlock(plugin: TaskBoardPlugin): void {
 	plugin.registerMarkdownCodeBlockProcessor('task-capacity', (_source, el, ctx) => {
 		ctx.addChild(new TaskCapacityChild(el, plugin));
 	});

@@ -1,5 +1,5 @@
 import { MarkdownRenderChild } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import { getDueUrgency } from './dateUtils';
 import { collectTasks, listProjectNames } from './taskIndex';
 import { bringIntoToday, moveTask, promoteAndAssign } from './taskMutator';
@@ -61,7 +61,7 @@ function buildGroups(
 class TaskTodayChild extends MarkdownRenderChild {
 	constructor(
 		containerEl: HTMLElement,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 	) {
 		super(containerEl);
 	}
@@ -209,7 +209,7 @@ class TaskTodayChild extends MarkdownRenderChild {
 	}
 }
 
-export function registerTaskTodayBlock(plugin: MyPlugin): void {
+export function registerTaskTodayBlock(plugin: TaskBoardPlugin): void {
 	plugin.registerMarkdownCodeBlockProcessor('task-today', (_source, el, ctx) => {
 		ctx.addChild(new TaskTodayChild(el, plugin));
 	});

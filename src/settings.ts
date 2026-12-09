@@ -1,20 +1,20 @@
 import { App, PluginSettingTab, Setting } from 'obsidian';
-import MyPlugin from './main';
+import TaskBoardPlugin from './main';
 
-export interface MyPluginSettings {
+export interface TaskBoardSettings {
 	taskBoardFile: string;
 	projectsFolder: string;
 }
 
-export const DEFAULT_SETTINGS: MyPluginSettings = {
+export const DEFAULT_SETTINGS: TaskBoardSettings = {
 	taskBoardFile: 'Tasks.md',
 	projectsFolder: '03_Projects',
 };
 
-export class SampleSettingTab extends PluginSettingTab {
-	plugin: MyPlugin;
+export class TaskBoardSettingTab extends PluginSettingTab {
+	plugin: TaskBoardPlugin;
 
-	constructor(app: App, plugin: MyPlugin) {
+	constructor(app: App, plugin: TaskBoardPlugin) {
 		super(app, plugin);
 		this.plugin = plugin;
 	}

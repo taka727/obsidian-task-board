@@ -1,5 +1,5 @@
 import { ItemView, TFile, WorkspaceLeaf } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import { loadHolidays, todayISO } from './dateUtils';
 import { GanttExportModal } from './GanttExportModal';
 import { collectTasks, listProjectNames, taskKey } from './taskIndex';
@@ -89,7 +89,7 @@ export class GanttView extends ItemView {
 
 	constructor(
 		leaf: WorkspaceLeaf,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 	) {
 		super(leaf);
 	}

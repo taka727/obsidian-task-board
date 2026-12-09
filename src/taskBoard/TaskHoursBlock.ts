@@ -1,5 +1,5 @@
 import { MarkdownRenderChild, TFile } from 'obsidian';
-import type MyPlugin from '../main';
+import type TaskBoardPlugin from '../main';
 import {
 	collectHourEntriesInFile,
 	projectLabelFromPath,
@@ -14,7 +14,7 @@ import {
 class TaskHoursChild extends MarkdownRenderChild {
 	constructor(
 		containerEl: HTMLElement,
-		private plugin: MyPlugin,
+		private plugin: TaskBoardPlugin,
 		private sourcePath: string,
 	) {
 		super(containerEl);
@@ -89,7 +89,7 @@ class TaskHoursChild extends MarkdownRenderChild {
 	}
 }
 
-export function registerTaskHoursBlock(plugin: MyPlugin): void {
+export function registerTaskHoursBlock(plugin: TaskBoardPlugin): void {
 	plugin.registerMarkdownCodeBlockProcessor('task-hours', (_source, el, ctx) => {
 		ctx.addChild(new TaskHoursChild(el, plugin, ctx.sourcePath));
 	});
